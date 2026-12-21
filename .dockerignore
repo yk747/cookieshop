@@ -1,6 +1,7 @@
 .git
 out
 target
+.idea
+*.iml
 *.miora
 /*.png
-backup_banner_original
