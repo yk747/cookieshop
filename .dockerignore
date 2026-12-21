@@ -1,0 +1,6 @@
+.git
+out
+target
+*.miora
+/*.png
+backup_banner_original
