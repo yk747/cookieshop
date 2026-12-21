@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蛋糕工坊 CookieShop · Java Web 在线蛋糕商城</title>
+<meta name="description" content="蛋糕工坊 CookieShop —— 基于 Java Servlet + JSP + MyBatis + MySQL 的在线蛋糕商城课程设计项目">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">🍰 蛋糕工坊 <span>CookieShop</span></a>
+    <nav>
+      <a href="#gallery">界面预览</a>
+      <a href="#features">功能特性</a>
+      <a href="#stack">技术栈</a>
+      <a href="#run">本地运行</a>
+      <a class="gh" href="https://github.com/yk747/cookieshop" target="_blank" rel="noopener">GitHub 源码</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Java Web 课程设计</p>
+    <h1>蛋糕工坊 <span>CookieShop</span></h1>
+    <p class="lead">一个完整的在线蛋糕商城：商品浏览 · 购物车 · 用户中心 · 后台管理，<br>基于 Servlet + JSP + MyBatis + MySQL 分层实现。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="https://github.com/yk747/cookieshop" target="_blank" rel="noopener">查看源码</a>
+      <a class="btn ghost" href="#gallery">界面预览</a>
+    </div>
+    <div class="hero-tags">
+      <span>Servlet 3.1</span><span>JSP + JSTL</span><span>MyBatis</span><span>c3p0</span><span>MySQL 8</span><span>Tomcat 9</span>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="container">
+    <h2>界面预览</h2>
+    <p class="section-sub">暖色系商业风格首页，自适应桌面与移动端</p>
+
+    <div class="gallery">
+      <figure class="shot wide">
+        <img src="assets/home.jpg" alt="蛋糕工坊首页全景" loading="lazy">
+        <figcaption>首页全景 · 轮播 Banner / 分类导航 / 招牌与热销</figcaption>
+      </figure>
+
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="assets/home-top.jpg" alt="首页顶部导航与搜索" loading="lazy">
+          <figcaption>顶部导航 · Logo / 搜索 / 登录购物车入口</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/home-hot.jpg" alt="招牌与热销推荐" loading="lazy">
+          <figcaption>招牌与热销 · 推荐位聚合展示</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/home-category.jpg" alt="分类导航" loading="lazy">
+          <figcaption>分类导航 · 奶油 / 慕斯 / 生日蛋糕等 7 大分类</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/goods-list.jpg" alt="商品列表页" loading="lazy">
+          <figcaption>商品列表 · 商业货架式排版与分页</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/banner.jpg" alt="Banner 暖化效果" loading="lazy">
+          <figcaption>Banner 暖化色调</figcaption>
+        </figure>
+        <figure class="shot narrow">
+          <img src="assets/mobile.jpg" alt="移动端自适应" loading="lazy">
+          <figcaption>移动端适配效果</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section alt">
+  <div class="container">
+    <h2>功能特性</h2>
+    <p class="section-sub">前台购物完整闭环 + 后台管理</p>
+
+    <div class="feature-cols">
+      <div class="feature-col">
+        <h3>🛍️ 前台商城</h3>
+        <ul>
+          <li><b>首页聚合</b>：轮播 Banner、分类导航、热销 / 新品推荐位</li>
+          <li><b>商品浏览</b>：列表、分类筛选、关键词搜索、分页、商品详情</li>
+          <li><b>购物车</b>：游客可加购，支持改数量、删除、结算</li>
+          <li><b>用户体系</b>：注册 / 登录 / 退出，Cookie <b>“记住我”</b> 自动登录</li>
+          <li><b>下单</b>：填写收货信息、生成订单、订单成功页</li>
+          <li><b>个人中心</b>：查看订单、修改资料 / 密码、删除订单记录</li>
+        </ul>
+      </div>
+      <div class="feature-col">
+        <h3>🛠️ 后台管理</h3>
+        <ul>
+          <li><b>访问控制</b>：基于 Filter 拦截，仅管理员可进入后台</li>
+          <li><b>商品管理</b>：新增 / 编辑 / 删除商品，Ajax 搜索与删除</li>
+          <li><b>用户管理</b>：用户列表、查看详情、锁定 / 解锁、修改信息</li>
+          <li><b>文件上传下载</b>：商品图片上传，文件下载服务</li>
+          <li><b>在线用户监听</b>：Listener 统计并展示在线人数</li>
+          <li><b>全站编码</b>：UTF-8 Filter 统一处理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="account-note">
+      演示账号：<code>admin / 123456</code>（管理员） · 数据库初始化脚本：<code>sql/cookieshop.sql</code>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="section">
+  <div class="container">
+    <h2>技术栈与架构</h2>
+    <p class="section-sub">经典的 Java Web 分层架构</p>
+
+    <div class="arch">
+      <div class="arch-row"><span class="arch-label">表现层</span><span class="arch-items">JSP · JSTL · Bootstrap · FlexSlider · Layer · jQuery</span></div>
+      <div class="arch-row"><span class="arch-label">控制层</span><span class="arch-items">Servlet 3.1 · Filter · Listener</span></div>
+      <div class="arch-row"><span class="arch-label">业务层</span><span class="arch-items">Service（商品 / 用户 / 订单 / 分类）</span></div>
+      <div class="arch-row"><span class="arch-label">持久层</span><span class="arch-items">DAO · MyBatis · c3p0 连接池</span></div>
+      <div class="arch-row"><span class="arch-label">数据层</span><span class="arch-items">MySQL 8（utf8mb4）</span></div>
+    </div>
+
+    <div class="chips">
+      <span>Java 11</span><span>Servlet 3.1</span><span>JSP</span><span>JSTL 1.2</span>
+      <span>MyBatis 3.5</span><span>c3p0 0.9</span><span>MySQL Connector 8</span>
+      <span>Tomcat 9</span><span>Maven</span><span>Docker</span>
+    </div>
+  </div>
+</section>
+
+<section id="run" class="section alt">
+  <div class="container">
+    <h2>本地运行</h2>
+    <p class="section-sub">三步启动</p>
+
+    <ol class="steps">
+      <li>
+        <b>初始化数据库</b>
+        <pre><code>mysql -uroot -p --default-character-set=utf8mb4 &lt; sql/cookieshop.sql</code></pre>
+      </li>
+      <li>
+        <b>配置数据库连接</b>
+        <p>修改 <code>src/c3p0-config.xml</code> 与 <code>src/mybatis-config.xml</code> 中的地址、账号、密码，与本地 MySQL 一致。</p>
+      </li>
+      <li>
+        <b>构建并部署</b>
+        <pre><code>mvn -DskipTests package
+# 将 target/cookieshop-1.0-SNAPSHOT.war 部署到 Tomcat 9 的 webapps 目录
+# 或在 IDEA 中配置 Tomcat 9，把 web 目录作为 Web 应用启动</code></pre>
+      </li>
+    </ol>
+
+    <p class="run-tip">也提供了 <code>Dockerfile</code> 与 <code>render.yaml</code>，可一键部署到支持 Docker 的云平台（如 Render）。</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>🍰 蛋糕工坊 CookieShop · Java Web 课程设计项目</p>
+    <p><a href="https://github.com/yk747/cookieshop" target="_blank" rel="noopener">GitHub 仓库</a> · 纯静态展示页，由 GitHub Pages 托管</p>
+  </div>
+</footer>
+
+</body>
+</html>
