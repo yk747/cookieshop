@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.GoodsMapper">
+
+    <resultMap id="goodsMap" type="model.Goods">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="cover" column="cover"/>
+        <result property="image1" column="image1"/>
+        <result property="image2" column="image2"/>
+        <result property="price" column="price"/>
+        <result property="intro" column="intro"/>
+        <result property="stock" column="stock"/>
+        <result property="typeid" column="typeid"/>
+    </resultMap>
+
+    <sql id="columns">
+        id,name,cover,image1,image2,price,intro,stock,type_id AS typeid
+    </sql>
+
+    <!-- 动态 SQL：分类与关键字都是可选条件 -->
+    <sql id="condition">
+        <where>
+            <if test="typeid != null and typeid > 0">
+                type_id = #{typeid}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectByCondition" resultMap="goodsMap">
+        SELECT <include refid="columns"/>
+        FROM goods
+        <include refid="condition"/>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByCondition" resultType="int">
+        SELECT COUNT(*) FROM goods
+        <include refid="condition"/>
+    </select>
+
+    <select id="selectById" resultMap="goodsMap">
+        SELECT <include refid="columns"/> FROM goods WHERE id = #{id}
+    </select>
+
+    <select id="selectRecommend" resultMap="goodsMap">
+        SELECT <include refid="columns"/>
+        FROM goods
+        WHERE id IN (SELECT goods_id FROM recommend WHERE type = #{type})
+        ORDER BY id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <insert id="insert" parameterType="model.Goods" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO goods(name,cover,image1,image2,price,intro,stock,type_id)
+        VALUES(#{name},#{cover},#{image1},#{image2},#{price},#{intro},#{stock},#{typeid})
+    </insert>
+
+    <update id="update" parameterType="model.Goods">
+        UPDATE goods
+        SET name=#{name}, cover=#{cover}, image1=#{image1}, image2=#{image2},
+            price=#{price}, intro=#{intro}, stock=#{stock}, type_id=#{typeid}
+        WHERE id=#{id}
+    </update>
+
+    <update id="updateStock">
+        UPDATE goods SET stock=#{stock} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM goods WHERE id=#{id}
+    </delete>
+</mapper>
